@@ -195,6 +195,20 @@
   <!-- </div> -->
 
   <main id="main-content">
+
+  <!-- Under Review Banner -->
+  <div style="background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); padding: 1.2rem; text-align: center; border-bottom: 4px solid #ea580c;">
+    <div style="max-width: 1000px; margin: 0 auto;">
+      <div style="color: #fff; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.8rem;">
+        <i class="fas fa-hourglass-half" style="font-size: 1.3rem;"></i>
+        <span>This paper is currently <strong>under review</strong></span>
+      </div>
+      <div style="color: rgba(255,255,255,0.9); font-size: 0.95rem; margin-top: 0.4rem;">
+        The submission is under evaluation. Please check back for updates.
+      </div>
+    </div>
+  </div>
+
   <section class="hero">
     <div class="hero-body">
       <div class="container is-max-desktop">
@@ -320,7 +334,6 @@
 </section>
 <!-- End paper abstract -->
 
-
 <!-- Image carousel -->
 <section class="hero is-small">
   <div class="hero-body">
@@ -328,21 +341,12 @@
       <h2 class="title is-3">MITE-Net Architecture</h2>
       <div id="introduction-carousel" class="carousel results-carousel">
         <div class="item">
-          <img src="static/images/temparchitecture.png"
+          <img src="static/images/Architecture.png"
                alt="Overall architecture of MITE-Net"
                loading="lazy"
-               style="display: block; height: 40%; max-height: 600px; width: auto; margin: 0 auto;"/>
+               style="display: block; height: 40%; max-height: 350px; width: auto; margin: 0 auto;"/>
           <h2 class="subtitle has-text-centered">
             Overall architecture of the proposed MITE-Net. The cascaded framework consists of two stages. <strong>Left:</strong> A learning-free Bionic-Driven TTM-RPN utilizes vSTMD to extract motion-salient RoIs, which are cropped and concatenated with spatial coordinates into multi-channel inputs. <strong>Right:</strong> An ultra-lightweight R-CNN-like Head (&lt;0.14M parameters) processes these inputs using dilated and group convolutions, followed by a dual-branch channel attention structure for precise classification and bounding box regression.
-          </h2>
-        </div>
-        <div class="item">
-          <img src="static/images/figure1.png"
-               alt="Comparison of search success rate versus processing speed"
-               loading="lazy"
-               style="display: block; height: 40%; max-height: 600px; width: auto; margin: 0 auto;"/>
-          <h2 class="subtitle has-text-centered">
-            Comparison of search success rate versus processing speed (FPS) among different models. The green shaded area denotes the real-time processing region (≥ 30 FPS), and the annotated numbers indicate the efficiency metric (FPS/W) for each tested configuration. Our proposed MITE-Net achieves an optimal trade-off, maintaining a 100% search success rate within the real-time processing region while demonstrating significantly higher efficiency (12.9×) over the best baseline.
           </h2>
         </div>
         <div class="item">
@@ -451,6 +455,18 @@
           </tbody>
         </table>
       </div>
+
+      <div class="notification is-link is-light" style="margin-top: 1.5rem; border-left: 5px solid #2563eb; border-radius: 8px;">
+        <span class="icon" style="vertical-align: middle; margin-right: 0.4rem;">
+          <i class="fas fa-film"></i>
+        </span>
+        <strong>Dataset Demonstration &amp; More Details</strong> — Video samples, annotation visualizations, and full dataset documentation are available at the dedicated dataset page:
+        <a href="https://mingshuoxu.github.io/SAR-Tiny-HomePage/" target="_blank" style="font-weight: 600;">
+          SAR-Tiny-HomePage
+          <span class="icon is-small"><i class="fas fa-external-link-alt"></i></span>
+        </a>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -553,7 +569,75 @@
         </table>
         <p class="has-text-centered" style="font-size:0.9em; color:#555;">Inference on NVIDIA Jetson AGX Xavier (Float16). Bold = best, underline = second best.</p>
       </div>
-    </div>
+
+      <h3 class="title is-4" style="margin-top: 2rem;">Qualitative Detection Results</h3>
+      <div id="introduction-carousel" class="carousel results-carousel">
+        <div class="item">
+          <img src="static/images/Visulize_Output.png"
+               alt="Qualitative demonstration of 4K tiny target perception"
+               loading="lazy"
+               style="display: block; width: 100%; margin: 0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+            Qualitative demonstration of 4K tiny target perception for the SAR mission using the proposed MITE-Net and baseline models. The top row displays the original 4K resolution images, while the bottom panels show the corresponding zoomed-in regions. Due to the extremely tiny scale of the targets, they appear merely as blurry spots even after significant magnification. The <strong>first column</strong> shows results on SeaDroneSee-Tiny, where MITE-Net demonstrates excellent detection performance. The <strong>second column</strong> shows a classification failure case on UAVID-Tiny. The <strong>third column</strong> shows a bounding box regression failure when detecting multiple tiny objects. Notably, when targets consist of merely a dozen pixels, the recall rate of mainstream YOLO baselines also drops to near zero.
+          </h2>
+        </div>
+
+        <div class="item">
+          <img src="static/images/figure1.png"
+               alt="Comparison of search success rate versus processing speed"
+               loading="lazy"
+               style="display: block; max-height: 550px; width: auto; margin: 0 auto;"/>
+          <h2 class="subtitle has-text-centered">
+            Comparison of search success rate versus processing speed (FPS) among different models. The green shaded area denotes the real-time processing region (≥ 30 FPS), and the annotated numbers indicate the efficiency metric (FPS/W) for each tested configuration. Our proposed MITE-Net achieves an optimal trade-off, maintaining a 100% search success rate within the real-time processing region while demonstrating significantly higher efficiency (12.9×) over the best baseline.
+          </h2>
+        </div>
+      </div>
+
+      <h3 class="title is-4" style="margin-top: 1.5rem;">Qualitative Detection Videos</h3>
+      <p style="margin-top: 1rem; color: #555;">
+        Comparison of MITE-Net with YOLOv11n and YOLOv8n-p2 baselines on both SeaDroneSee-Tiny (maritime) and UAVID-Tiny (urban) test sets.
+        Use the carousel navigation to explore different models and datasets.
+      </p>
+      <div id="detection-videos-carousel" class="carousel results-carousel" style="margin-top: 1.5rem;">
+        <div class="item">
+          <div class="video-embed" data-yt="mite_sea" style="margin-bottom: 0.8rem;"></div>
+          <h5 class="subtitle has-text-centered" style="font-size:0.95rem; margin-top: 0.8rem;">
+            <span style="font-weight:600; color:#0b5e7e;">SeaDroneSee-Tiny</span> · MITE-Net
+          </h5>
+        </div>
+        <div class="item">
+          <div class="video-embed" data-yt="yolo11n_sea" style="margin-bottom: 0.8rem;"></div>
+          <h5 class="subtitle has-text-centered" style="font-size:0.95rem; margin-top: 0.8rem;">
+            <span style="font-weight:600; color:#0b5e7e;">SeaDroneSee-Tiny</span> · YOLOv11n
+          </h5>
+        </div>
+        <div class="item">
+          <div class="video-embed" data-yt="yolo8p2_sea" style="margin-bottom: 0.8rem;"></div>
+          <h5 class="subtitle has-text-centered" style="font-size:0.95rem; margin-top: 0.8rem;">
+            <span style="font-weight:600; color:#0b5e7e;">SeaDroneSee-Tiny</span> · YOLOv8n-p2
+          </h5>
+        </div>
+        <div class="item">
+          <div class="video-embed" data-yt="mite_uavid" style="margin-bottom: 0.8rem;"></div>
+          <h5 class="subtitle has-text-centered" style="font-size:0.95rem; margin-top: 0.8rem;">
+            <span style="font-weight:600; color:#b8860b;">UAVID-Tiny</span> · MITE-Net
+          </h5>
+        </div>
+        <div class="item">
+          <div class="video-embed" data-yt="yolo11n_uavid" style="margin-bottom: 0.8rem;"></div>
+          <h5 class="subtitle has-text-centered" style="font-size:0.95rem; margin-top: 0.8rem;">
+            <span style="font-weight:600; color:#b8860b;">UAVID-Tiny</span> · YOLOv11n
+          </h5>
+        </div>
+        <div class="item">
+          <div class="video-embed" data-yt="yolo8p2_uavid" style="margin-bottom: 0.8rem;"></div>
+          <h5 class="subtitle has-text-centered" style="font-size:0.95rem; margin-top: 0.8rem;">
+            <span style="font-weight:600; color:#b8860b;">UAVID-Tiny</span> · YOLOv8n-p2
+          </h5>
+        </div>
+      </div>
+
+      
   </div>
 </section>
 <!-- End Experiment Results -->
@@ -566,7 +650,7 @@
       <div class="container">
         <h2 class="title">Paper PDF</h2>
         <!-- TODO: Replace with your poster PDF -->
-        <iframe src="static/pdfs/BiSTS_Robust_Edge_Vision.pdf" 
+        <iframe src="static/pdfs/MITE-Net_4K_Edge_SAR.pdf" 
                 width="100%" height="760">
         </iframe>
       </div>
